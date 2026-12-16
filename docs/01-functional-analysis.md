@@ -87,7 +87,7 @@ Datos inválidos: 400. Duplicado: 409. Sin sesión: 401. Fallo de persistencia: 
 ## 5. Requerimientos no funcionales
 RNF-001–012: ejecución con `docker compose up --build`; secretos en entorno; SQL parametrizado; validación servidor; separación por capas; healthcheck de BD; timeout configurable; logs y errores centralizados; volumen persistente; dependencias sustituibles para pruebas; interfaz responsive con estados de carga; dependencias y documentación versionadas.
 
-## 6. Decisiones aprobadas
+## 6. Decisiones
 | ID | Decisión |
 |---|---|
 | D-001 | Autenticación con registro y login |
@@ -98,13 +98,13 @@ RNF-001–012: ejecución con `docker compose up --build`; secretos en entorno; 
 | D-006 | Paginación 10/100 |
 | D-007 | Timeout configurable de 10 s |
 | D-008 | Proveedor simulado para desarrollo y pruebas |
-| D-009 | Interfaz y documentación en español; código en inglés; tablas y rutas exigidas en español |
+| D-009 | Interfaz y documentación en español; código en inglés; rutas exigidas en español |
 | D-010 | Acceso exclusivo a solicitudes propias |
-| D-011 | Destinatario independiente y único globalmente |
+| D-011 | Destinatario independiente |
 | D-012 | Tres reintentos adicionales |
 | D-013 | JWT en cookie HttpOnly con protección CSRF |
 
 ## 7. Pendientes y riesgos
-Pendientes: URL, credenciales, autenticación, contrato de respuesta, ambiente de pruebas e idempotencia del proveedor; aclaración del alcance de IA (instrucciones contradictorias). La captura de correo real depende del acceso. Un timeout puede representar un envío aceptado sin respuesta y provocar duplicados al reintentar. Una interrupción del proceso puede dejar PENDIENTE sin recuperación automática. La unicidad global puede revelar indirectamente que un destinatario ya existe; no devolver datos de la solicitud ajena. Revisar esta política antes de producción.
+Pendientes: URL, credenciales, autenticación, contrato de respuesta, ambiente de pruebas e idempotencia del proveedor. La captura de correo real depende del acceso. Un timeout puede representar un envío aceptado sin respuesta y provocar duplicados al reintentar. Una interrupción del proceso puede dejar PENDIENTE sin recuperación automática. La unicidad global puede revelar indirectamente que un destinatario ya existe; no devolver datos de la solicitud ajena. Revisar esta política antes de producción.
 
 Fuente: enunciado de la prueba técnica B&B, páginas 1–5, y decisiones de diseño aprobadas el 15/12/2026.
