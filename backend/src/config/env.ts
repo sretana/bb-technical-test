@@ -118,6 +118,30 @@ const envSchema = z.object({
 
   MAIL_MOCK_SUCCESS: z.stringbool()
     .default(true),
+
+  MAIL_API_AUTH_HEADER: z.string()
+  .trim()
+  .min(1)
+  .default("Authorization"),
+
+  MAIL_API_AUTH_PREFIX: z.string()
+    .trim()
+    .default("Bearer"),
+}).superRefine((data, ctx) => {
+  if (data.MAIL_PROVIDER === "http") {
+    const url = z.url({
+      protocol: /^https?$/,
+    }).safeParse(data.MAIL_API_URL);
+
+    if (!url.success) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["MAIL_API_URL"],
+        message:
+          "MAIL_API_URL debe contener una URL HTTP o HTTPS válida.",
+      });
+    }
+  }
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

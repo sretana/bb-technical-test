@@ -14,6 +14,7 @@ import { RequestController } from "../presentation/controllers/request.controlle
 import { createAuthMiddleware } from "../presentation/middlewares/auth.middleware.js";
 import { createAuthRateLimiter } from "../presentation/middlewares/rate-limit.middleware.js";
 import type { AuthCookieOptions } from "../presentation/config/auth-cookie.options.js";
+import { HttpEmailService } from "../infrastructure/email/http-email.service.js";
 import {
   createOriginMiddleware,
   createCsrfMiddleware,
@@ -115,9 +116,13 @@ function createEmailService(): EmailService {
       );
 
     case "http":
-      throw new Error(
-        "HTTP email provider has not been implemented yet."
-      );
+      return new HttpEmailService({
+        url: env.MAIL_API_URL,
+        apiKey: env.MAIL_API_KEY,
+        authHeader: env.MAIL_API_AUTH_HEADER,
+        authPrefix: env.MAIL_API_AUTH_PREFIX,
+        timeoutMs: env.MAIL_API_TIMEOUT_MS,
+      });
   }
 }
 
