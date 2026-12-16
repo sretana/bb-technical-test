@@ -3,13 +3,16 @@ import { createApp } from "./app.js";
 import { pool } from "./infrastructure/database/pool.js";
 import { env } from "./config/env.js";
 import { logger } from "./infrastructure/logging/logger.js";
+import { createContainer } from "./config/container.js";
 
 const HOST = "0.0.0.0";
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 let isShuttingDown = false;
 
-const app = createApp(pool);
+const container = createContainer(pool);
+const app = createApp(pool, container);
+
 const server: Server = app.listen(env.PORT, HOST, () => {
   logger.info(
     {

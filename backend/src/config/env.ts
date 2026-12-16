@@ -45,6 +45,55 @@ const envSchema = z.object({
     .int()
     .positive()
     .default(5000),
+
+  // Authentication configuration
+  JWT_SECRET: z.string().min(32),
+
+  JWT_EXPIRATION_SECONDS: z.coerce.number()
+    .int()
+    .positive()
+    .default(3600),
+
+  BCRYPT_ROUNDS: z.coerce.number()
+    .int()
+    .min(10)
+    .max(15)
+    .default(12),
+
+  // Cookie configuration
+  AUTH_COOKIE_NAME: z.string()
+    .min(1)
+    .default("bb_access_token"),
+
+  COOKIE_SECURE: z.stringbool()
+    .default(false),
+
+  // CSRF configuration
+  CSRF_SECRET: z.string().min(32),
+
+  APP_ORIGIN: z.url()
+    .default("http://localhost:8080"),
+
+  // Rate limiting configuration
+  AUTH_RATE_LIMIT_WINDOW_MS: z.coerce.number()
+    .int()
+    .positive()
+    .default(900000),
+
+  AUTH_RATE_LIMIT_MAX: z.coerce.number()
+    .int()
+    .positive()
+    .default(20),
+
+  JWT_ISSUER: z.string().trim().min(1)
+    .default("bb-technical-test-api"),
+
+  JWT_AUDIENCE: z.string().trim().min(1)
+    .default("bb-technical-test-web"),
+
+  CSRF_COOKIE_NAME: z.string()
+    .min(1)
+    .default("bb_csrf_token"),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
