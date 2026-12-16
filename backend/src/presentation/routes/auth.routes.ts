@@ -1,5 +1,5 @@
 import type { AuthController } from "../controllers/auth.controller.js";
-import { ApplicationError } from "../../application/errors/application.error.js";
+import { requireJson } from "../middlewares/require-json.middleware.js";
 import {
   Router,
   type RequestHandler,
@@ -12,25 +12,6 @@ interface AuthRouteDependencies {
   validateCsrf: RequestHandler;
   rateLimiter: RequestHandler;
 }
-
-const requireJson: RequestHandler = (
-  req,
-  _res,
-  next
-): void => {
-  if (!req.is("application/json")) {
-    next(
-      new ApplicationError(
-        "VALIDATION_ERROR",
-        "El contenido debe estar en formato JSON."
-      )
-    );
-
-    return;
-  }
-
-  next();
-};
 
 export function createAuthRouter(
   dependencies: AuthRouteDependencies

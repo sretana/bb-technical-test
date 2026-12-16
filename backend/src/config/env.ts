@@ -94,6 +94,30 @@ const envSchema = z.object({
   CSRF_COOKIE_NAME: z.string()
     .min(1)
     .default("bb_csrf_token"),
+
+  // Mail configuration
+  MAIL_PROVIDER: z.enum(["mock", "http"])
+  .default("mock"),
+
+  MAIL_API_URL: z.string()
+    .trim()
+    .default(""),
+
+  MAIL_API_KEY: z.string()
+    .default(""),
+
+  MAIL_API_TIMEOUT_MS: z.coerce.number()
+    .int()
+    .positive()
+    .default(10000),
+
+  MAIL_MAX_RETRIES: z.coerce.number()
+    .int()
+    .nonnegative()
+    .default(3),
+
+  MAIL_MOCK_SUCCESS: z.stringbool()
+    .default(true),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

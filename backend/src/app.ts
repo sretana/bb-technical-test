@@ -9,6 +9,7 @@ import { createHealthRouter } from "./presentation/routes/health.routes.js";
 import { createAuthRouter } from "./presentation/routes/auth.routes.js";
 import { errorMiddleware } from "./presentation/middlewares/error.middleware.js";
 import { ApplicationError } from "./application/errors/application.error.js";
+import { createRequestRouter } from "./presentation/routes/request.routes.js";
 
 export function createApp(
   pool: Pool,
@@ -38,6 +39,11 @@ export function createApp(
   app.use(
     "/api/auth",
     createAuthRouter(container.auth)
+  );
+
+  app.use(
+    "/api/solicitudes",
+    createRequestRouter(container.requests)
   );
 
   app.use((_req, _res, next) => {

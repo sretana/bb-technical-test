@@ -130,7 +130,7 @@ export class AuthController {
       sameSite: "strict",
       path: "/",
       maxAge:
-        this.cookieOptions.expirationSeconds * 1000,
+        this.cookieOptions.expirationTime * 1000,
     };
   }
 }
