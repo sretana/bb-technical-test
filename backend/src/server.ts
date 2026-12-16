@@ -1,5 +1,6 @@
 import type { Server } from "node:http";
-import { app } from "./app.js";
+import { createApp } from "./app.js";
+import { pool } from "./infrastructure/database/pool.js";
 import { env } from "./config/env.js";
 import { logger } from "./infrastructure/logging/logger.js";
 
@@ -8,6 +9,7 @@ const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 let isShuttingDown = false;
 
+const app = createApp(pool);
 const server: Server = app.listen(env.PORT, HOST, () => {
   logger.info(
     {
@@ -59,10 +61,8 @@ async function shutdown(signal: NodeJS.Signals): Promise<void> {
       });
     });
 
-    const pool = app.locals.pool as { end: () => Promise<void> } | undefined;
-    if (pool) {
-      await pool.end();
-    }
+    await pool.end();
+    logger.info("Database pool closed gracefully");
 
     clearTimeout(forceExitTimer);
     logger.info("HTTP server closed gracefully");

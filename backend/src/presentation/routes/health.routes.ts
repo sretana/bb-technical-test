@@ -1,11 +1,27 @@
-import { Router, type Request, type Response } from "express";
+import { Router } from "express";
+import type { Pool } from "pg";
+import { logger } from "../../infrastructure/logging/logger.js";
 
-const healthRouter = Router();
+export function createHealthRouter(pool: Pool): Router {
+  const router = Router();
 
-healthRouter.get("/health", (_req: Request, res: Response) => {
-  res.status(200).json({
-    status: "ok",
+  router.get("/health", async (_req, res): Promise<void> => {
+    try {
+      await pool.query("SELECT 1");
+
+      res.status(200).json({
+        status: "ok",
+        db: "connected",
+      });
+    } catch (err) {
+      logger.error({ err }, "Database health check failed");
+
+      res.status(503).json({
+        status: "error",
+        db: "disconnected",
+      });
+    }
   });
-});
 
-export { healthRouter };
+  return router;
+}
