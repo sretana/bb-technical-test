@@ -1,8 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
+
 import { AuthContext } from "./auth.context";
 import { authService } from "../services/auth.service";
 import type { User, LoginRequest } from "../types/auth.types";
+
 import { ApiError } from "../../../shared/types/api-error";
+import { apiClient } from "../../../shared/services/api-client";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -11,8 +14,37 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [sessionError, setSessionError] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(
+    null,
+  );
+
   const [sessionAttempt, setSessionAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    const interceptorId = apiClient.interceptors.response.use(
+      (response) => response,
+
+      (error: unknown) => {
+        if (
+          active &&
+          error instanceof ApiError &&
+          error.status === 401
+        ) {
+          setUser(null);
+          setSessionError(null);
+        }
+
+        return Promise.reject(error);
+      },
+    );
+
+    return () => {
+      active = false;
+      apiClient.interceptors.response.eject(interceptorId);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
