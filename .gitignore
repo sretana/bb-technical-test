@@ -31,3 +31,9 @@ Thumbs.db
 
 # AI tooling
 .claude/
+
+# Local AI configuration
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/sessions/
+.claude/agent-memory-local/
