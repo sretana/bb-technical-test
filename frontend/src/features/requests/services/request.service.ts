@@ -29,17 +29,17 @@ export const requestService = {
     return response.data;
   },
 
-  async getById(id: string): Promise<RequestDetail> {
+  async getById(id: number): Promise<RequestDetail> {
     const response = await apiClient.get<RequestDetail>(
-      `/solicitudes/${encodeURIComponent(id)}`,
+      `/solicitudes/${id}`,
     );
 
     return response.data;
   },
 
-  async retry(id: string): Promise<RequestRecord> {
+  async retry(id: number): Promise<RequestRecord> {
     const response = await apiClient.post<RequestRecord>(
-      `/solicitudes/${encodeURIComponent(id)}/retry`,
+      `/solicitudes/${id}/retry`,
     );
 
     return response.data;
