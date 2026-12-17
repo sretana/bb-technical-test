@@ -77,12 +77,62 @@ a modificar código productivo sin aprobación explícita.
 
 - Herramienta: Claude Code.
 - Agente: backend-test-engineer.
+- Framework: Vitest.
 - Objetivo: Validar las reglas de negocio del servicio
   de solicitudes de correo.
-- Estado: Pendiente de ejecución.
-- Resultados: Pendientes.
-- Revisión humana: Pendiente.
+- Estado: Completado.
 
+#### Resultados
+
+| Escenario | Pruebas | Exitosas | Fallidas |
+|---|---:|---:|---:|
+| Creación de solicitudes | 6 | 6 | 0 |
+| Listado de solicitudes | 3 | 3 | 0 |
+| Detalle de solicitudes | 4 | 4 | 0 |
+| Reintentos de envío | 10 | 10 | 0 |
+| Total | 23 | 23 | 0 |
+
+#### Validaciones ejecutadas
+
+| Comando | Resultado |
+|---|---|
+| npm run typecheck | Exitoso |
+| npm run typecheck:tests | Exitoso |
+| npm run build | Exitoso |
+| npm test | Exitoso |
+
+#### Archivos creados o modificados
+
+- backend/package.json
+- backend/package-lock.json
+- backend/vitest.config.ts
+- backend/tsconfig.test.json
+- backend/tests/unit/helpers/fixtures.ts
+- backend/tests/unit/helpers/mocks.ts
+- backend/tests/unit/application/services/request.service.test.ts
+
+#### Consideraciones
+
+- Las pruebas utilizan mocks tipados para las dependencias.
+- No requieren una base de datos activa ni servicios externos.
+- No se modificó el código productivo.
+- No se identificaron defectos durante la ejecución.
+- Se mantuvieron las restricciones arquitectónicas y de seguridad.
+- Los cambios fueron revisados antes de incorporarse al repositorio.
+
+#### Limitaciones y trabajo futuro
+
+El alcance se limitó a pruebas unitarias del servicio de
+solicitudes de correo.
+
+Las pruebas de autenticación, controladores, middleware y
+repositorios podrán incorporarse posteriormente.
+
+La concurrencia a nivel de base de datos requiere pruebas
+de integración con PostgreSQL. Las pruebas actuales validan
+el comportamiento del servicio ante el resultado del
+mecanismo de control de concurrencia, pero no el mecanismo
+de bloqueo de la base de datos directamente.
 ## 7. Protección de información
 
 No se autoriza el acceso a credenciales reales, secretos,
