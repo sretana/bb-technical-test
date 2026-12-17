@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link as RouterLink } from "react-router-dom";
+import {
+  Link as RouterLink,
+  useLocation,
+} from "react-router-dom";
 
 import {
   Alert,
@@ -27,6 +30,12 @@ import {
 } from "../schemas/login.schema";
 
 export function LoginPage() {
+  const location = useLocation();
+
+  const [registrationSuccess, setRegistrationSuccess] = useState(
+    () => location.state?.registered === true,
+  );
+
   const { login } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -45,6 +54,7 @@ export function LoginPage() {
 
   async function onSubmit(values: LoginFormValues): Promise<void> {
     setServerError(null);
+    setRegistrationSuccess(false);
 
     try {
       await login(values);
@@ -79,6 +89,14 @@ export function LoginPage() {
           noValidate
           onSubmit={handleSubmit(onSubmit)}
         >
+          {registrationSuccess && (
+            <Alert
+              severity="success"
+              onClose={() => setRegistrationSuccess(false)}
+            >
+              Tu cuenta fue creada correctamente. Ya puedes iniciar sesión.
+            </Alert>
+          )}
           <Stack spacing={2.25}>
             {serverError && (
               <Alert
