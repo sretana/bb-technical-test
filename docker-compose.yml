@@ -26,7 +26,37 @@ services:
 
     networks:
       - app_network
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_API_TIMEOUT_MS: 30000
+        VITE_CSRF_COOKIE_NAME: ${CSRF_COOKIE_NAME:-bb_csrf_token}
+        VITE_MAX_EMAIL_RETRIES: ${MAX_EMAIL_RETRIES:-3}
+        MAIL_PROVIDER: ${MAIL_PROVIDER:-mock}
 
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    networks:
+      - app_network
+  
   backend:
     build:
       context: ./backend
