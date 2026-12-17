@@ -1,13 +1,12 @@
 import { Link as RouterLink } from "react-router-dom";
 import { Box, Button, Stack, Typography } from "@mui/material";
-
 import { MockModeBanner } from "../../../shared/components/MockModeBanner";
 import { RequestTable } from "../components/RequestTable";
 import { RequestPagination } from "../components/RequestPagination";
 import { RequestListState } from "../components/RequestListState";
 import { useRequestList } from "../hooks/useRequestList";
-
 import plusIcon from "../../../assets/icons/plus.svg";
+import { RequestCreatedSnackbar } from "../components/RequestCreatedSnackbar";
 
 export function RequestListPage() {
   const {
@@ -97,6 +96,8 @@ export function RequestListPage() {
           )}
         </Box>
       )}
+
+      <RequestCreatedSnackbar />
     </Stack>
   );
 }
