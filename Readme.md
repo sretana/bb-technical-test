@@ -455,6 +455,7 @@ Ejecutar los comandos desde la carpeta correspondiente.
 
 - [Análisis funcional](docs/01-functional-analysis.md)
 - [Diseño técnico](docs/02-technical-design.md)
+- [Ejemplos de consumo del API](docs/03-api-examples.md)
 
 ## 15. Autoría
 
